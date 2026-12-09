@@ -73,6 +73,16 @@
         #toast {
             transition: transform 0.3s ease, opacity 0.3s ease;
         }
+        .no-scrollbar {
+            scrollbar-width: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .topic-chip.active {
+            background-color: #0994e5;
+            color: #ffffff;
+        }
     </style>
 </head>
 <body class="bg-white text-black dark:bg-folk-black dark:text-white min-h-screen flex flex-col selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
@@ -82,7 +92,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20">
                 <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="md:hidden text-2xl p-1 focus:outline-none" aria-label="Open Menu">
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl p-1 focus:outline-none" aria-label="Open Menu">
                     <i class="fa-solid fa-bars-staggered"></i>
                 </button>
 
@@ -92,13 +102,13 @@
                 </a>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden md:flex space-x-8 font-medium text-xs sm:text-sm tracking-wider uppercase">
+                <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 font-medium text-xs xl:text-sm tracking-wide uppercase">
                     <button onclick="filterCategory('All')" class="nav-cat-btn font-bold text-red-600 dark:text-red-500 hover:opacity-80 transition" data-cat="All">Trending</button>
-                    <button onclick="filterCategory('Culture')" class="nav-cat-btn hover:text-red-500 transition" data-cat="Culture">Culture</button>
-                    <button onclick="filterCategory('Tech')" class="nav-cat-btn hover:text-red-500 transition" data-cat="Tech">Tech</button>
-                    <button onclick="filterCategory('Lifestyle')" class="nav-cat-btn hover:text-red-500 transition" data-cat="Lifestyle">Lifestyle</button>
-                    <button onclick="filterCategory('Music')" class="nav-cat-btn hover:text-red-500 transition" data-cat="Music">Music</button>
-                    <button onclick="filterCategory('Art')" class="nav-cat-btn hover:text-red-500 transition" data-cat="Art">Art</button>
+                    <button onclick="filterCategory('Berita')" class="nav-cat-btn hover:text-red-500 transition" data-cat="Berita">Berita</button>
+                    <button onclick="filterCategory('Olahraga')" class="nav-cat-btn hover:text-red-500 transition" data-cat="Olahraga">Olahraga</button>
+                    <button onclick="filterCategory('Wisata')" class="nav-cat-btn hover:text-red-500 transition" data-cat="Wisata">Wisata</button>
+                    <button onclick="filterCategory('Kuliner')" class="nav-cat-btn hover:text-red-500 transition" data-cat="Kuliner">Kuliner</button>
+                    <button onclick="filterCategory('Politik')" class="nav-cat-btn hover:text-red-500 transition" data-cat="Politik">Politik</button>
                 </nav>
 
                 <!-- Actions: Search & Theme Toggle -->
@@ -114,14 +124,14 @@
         </div>
 
         <!-- Category Horizontal Scroll Bar (Mobile & Desktop secondary) -->
-        <div class="border-t border-gray-100 dark:border-zinc-800/80 overflow-x-auto no-scrollbar py-2.5 px-4 max-w-7xl mx-auto flex items-center space-x-3 text-xs uppercase font-semibold text-gray-500 dark:text-gray-400">
+        <div class="border-t border-gray-100 dark:border-zinc-800/80 overflow-x-auto no-scrollbar py-2.5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex items-center space-x-2 sm:space-x-3 text-[11px] sm:text-xs uppercase font-semibold text-gray-500 dark:text-gray-400">
             <span class="text-black dark:text-white font-bold whitespace-nowrap mr-2">Top Topics:</span>
-            <button onclick="filterCategory('All')" class="px-3 py-1 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition whitespace-nowrap">#All</button>
-            <button onclick="filterCategory('Culture')" class="px-3 py-1 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition whitespace-nowrap">#Culture</button>
-            <button onclick="filterCategory('Tech')" class="px-3 py-1 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition whitespace-nowrap">#AI & Tech</button>
-            <button onclick="filterCategory('Lifestyle')" class="px-3 py-1 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition whitespace-nowrap">#GenZ Trends</button>
-            <button onclick="filterCategory('Music')" class="px-3 py-1 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition whitespace-nowrap">#Indie Music</button>
-            <button onclick="filterCategory('Art')" class="px-3 py-1 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition whitespace-nowrap">#Visual Art</button>
+            <button onclick="filterCategory('All')" class="topic-chip active px-3 py-1.5 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition whitespace-nowrap" data-cat="All">#Semua</button>
+            <button onclick="filterCategory('Berita')" class="topic-chip px-3 py-1.5 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition whitespace-nowrap" data-cat="Berita">#Berita</button>
+            <button onclick="filterCategory('Olahraga')" class="topic-chip px-3 py-1.5 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition whitespace-nowrap" data-cat="Olahraga">#Olahraga</button>
+            <button onclick="filterCategory('Wisata')" class="topic-chip px-3 py-1.5 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition whitespace-nowrap" data-cat="Wisata">#Wisata</button>
+            <button onclick="filterCategory('Kuliner')" class="topic-chip px-3 py-1.5 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition whitespace-nowrap" data-cat="Kuliner">#Kuliner</button>
+            <button onclick="filterCategory('Politik')" class="topic-chip px-3 py-1.5 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition whitespace-nowrap" data-cat="Politik">#Politik</button>
         </div>
     </header>
 
@@ -135,11 +145,11 @@
                 </div>
                 <div class="flex flex-col space-y-5 text-lg font-bold uppercase tracking-wider">
                     <button onclick="filterCategory('All'); closeMobileNav()" class="text-left hover:text-red-600 transition">Trending</button>
-                    <button onclick="filterCategory('Culture'); closeMobileNav()" class="text-left hover:text-red-600 transition">Culture</button>
-                    <button onclick="filterCategory('Tech'); closeMobileNav()" class="text-left hover:text-red-600 transition">Tech</button>
-                    <button onclick="filterCategory('Lifestyle'); closeMobileNav()" class="text-left hover:text-red-600 transition">Lifestyle</button>
-                    <button onclick="filterCategory('Music'); closeMobileNav()" class="text-left hover:text-red-600 transition">Music</button>
-                    <button onclick="filterCategory('Art'); closeMobileNav()" class="text-left hover:text-red-600 transition">Art</button>
+                    <button onclick="filterCategory('Berita'); closeMobileNav()" class="text-left hover:text-red-600 transition">Berita</button>
+                    <button onclick="filterCategory('Olahraga'); closeMobileNav()" class="text-left hover:text-red-600 transition">Olahraga</button>
+                    <button onclick="filterCategory('Wisata'); closeMobileNav()" class="text-left hover:text-red-600 transition">Wisata</button>
+                    <button onclick="filterCategory('Kuliner'); closeMobileNav()" class="text-left hover:text-red-600 transition">Kuliner</button>
+                    <button onclick="filterCategory('Politik'); closeMobileNav()" class="text-left hover:text-red-600 transition">Politik</button>
                 </div>
             </div>
             <div class="text-xs text-gray-500 border-t border-gray-200 dark:border-zinc-800 pt-4">
@@ -197,10 +207,10 @@
             <div>
                 <h4 class="font-bold text-black dark:text-white uppercase text-xs tracking-wider mb-4">Kategori</h4>
                 <ul class="space-y-2 text-xs">
-                    <li><a href="#" onclick="filterCategory('Culture')" class="hover:underline">Culture & Society</a></li>
-                    <li><a href="#" onclick="filterCategory('Tech')" class="hover:underline">Tech & Innovation</a></li>
-                    <li><a href="#" onclick="filterCategory('Lifestyle')" class="hover:underline">Lifestyle & Fashion</a></li>
-                    <li><a href="#" onclick="filterCategory('Music')" class="hover:underline">Music & Sound</a></li>
+                    <li><a href="#" onclick="filterCategory('Berita')" class="hover:underline">Berita</a></li>
+                    <li><a href="#" onclick="filterCategory('Olahraga')" class="hover:underline">Olahraga</a></li>
+                    <li><a href="#" onclick="filterCategory('Wisata')" class="hover:underline">Wisata</a></li>
+                    <li><a href="#" onclick="filterCategory('Kuliner')" class="hover:underline">Kuliner</a></li>
                 </ul>
             </div>
             <div>
@@ -330,28 +340,42 @@
         const articles = [
             {
                 id: 1,
-                title: "Regu Putra Cabang Olahraga Badminton Lolos ke Semifinal Asian Games 2026",
+                title: "Marc Marquez Pensiun dari MotoGP Usai Menutup Karier sebagai Juara Dunia",
                 category: "Olahraga",
                 author: "NathanDwitama",
-                date: "23 Sep 2026",
-                readTime: "1 min read",
-                likes: 342,
-                image: "https://i.ibb.co.com/M5k2p9GD/badminton-Idn.png",
-                caption: "Tim bulu tangkis beregu putra Indonesia berhasil menembus babak semifinal Asian Games 2026 setelah menundukkan Malaysia dengan skor tipis 3-2 pada perempat final.",
-                featured: false,
-                summary: "Tim bulu tangkis beregu putra Indonesia berhasil menembus babak semifinal Asian Games 2026 setelah menundukkan Malaysia dengan skor tipis 3-2 pada perempat final. Hasil ini memastikan kontingen Merah Putih mengamankan medali.",
+                date: "30 November 2026",
+                readTime: "3 min read",
+                likes: 4,
+                image: "/gambar/fotomarquez",
+                caption: "@ducaticorse",
+                featured: true,
+                summary: "Marc Marquez mengakhiri karier MotoGP sebagai juara dunia setelah meraih gelar kelas utama kedelapannya.",
                 content: [
-                    { type: "paragraph", text: "Tim bulu tangkis beregu putra Indonesia berhasil menembus babak semifinal Asian Games 2026 setelah menundukkan Malaysia dengan skor tipis 3-2 pada perempat final. Hasil ini memastikan kontingen Merah Putih mengamankan medali." },
-                    { type: "paragraph", text: "Laga yang digelar di Ichinomiya City Municipal Gymnasium pada Selasa, 22 September 2026, diawali dengan ketertinggalan Indonesia usai Jonatan Christie menyerah dari Leong Jun Hao melalui pertarungan 22-20, 12-21, 17-21." },
-                    { type: "paragraph", text: "Pasangan Fajar Alfian/Muhammad Shohibul Fikri kemudian menyamakan kedudukan setelah membekuk Goh Sze Fei/Nur Izzuddin 21-15, 19-21, 21-10. Indonesia berbalik memimpin 2-1 berkat kemenangan Alwi Farhan atas Justin Hoh dua gim langsung 21-19, 21-19." },
-                    { type: "paragraph", text: "Malaysia kembali menyamakan skor menjadi 2-2 saat Aaron Chia/Tee Kai Wun unggul atas Leo Rolly Carnando/Daniel Marthin 17-21, 21-16, 21-13. Namun, Zaki Ubaidillah tampil sebagai penentu kemenangan Indonesia usai mengandaskan Eogene Ewe 21-11, 21-11." },
-                    { type: "paragraph", text: "Kemenangan ini memastikan medali perunggu sudah di tangan Indonesia. Peluang meraih medali emas atau perak masih terbuka jika mampu melewati tantangan Thailand pada laga semifinal yang digelar Rabu, 23 September 2026 pukul 13.00 WIB." }
+                    { type: "paragraph", text: "VALENCIA – Marc Marquez resmi mengakhiri kariernya di MotoGP dengan status juara dunia. Pembalap Ducati Lenovo asal Spanyol itu mengumumkan pensiun pada Jumat (27/11/2026), beberapa hari setelah memastikan gelar kelas utama kedelapannya. Grand Prix Valencia pada Minggu (29/11) menjadi balapan terakhir pembalap berusia 33 tahun tersebut." },
+                    { type: "paragraph", text: "Keputusan itu menutup perjalanan seorang pembalap yang pernah mendominasi kelas utama, terpuruk akibat cedera, lalu bangkit kembali ke puncak. Marquez memilih berpamitan saat masih memegang gelar juara." },
+                    { type: "subheading", text: "Pensiun Setelah Mengunci Gelar Dunia" },
+                    { type: "paragraph", text: "Marquez memastikan gelar juara dunia 2026 di Sirkuit Internasional Algarve, Portimao, pada 22 November. Finis di posisi kedelapan sudah cukup untuk mengunci gelar saat kompetisi masih menyisakan satu seri. Gelar itu menjadi yang kedua secara beruntun bersama Ducati, setelah keberhasilannya pada 2025. Koleksi gelarnya di kelas utama kini mencapai delapan, melampaui Valentino Rossi dan menyamai Giacomo Agostini." },
+                    { type: "paragraph", text: "Lima hari setelah pesta juara, Marquez membuat kejutan. Menjelang sesi latihan bebas pertama GP Valencia, ia mengumumkan keputusan pensiunnya melalui sebuah kartu dari garasi Ducati, lalu memberikan penjelasan dalam konferensi pers. Keputusan itu tidak banyak diduga karena pada Juni 2026 ia baru memperpanjang kontrak dengan Ducati hingga 2028. Menurut CNN Indonesia, kontrak tersebut dilaporkan memuat klausul yang memungkinkan Marquez pensiun sebelum masa kerja sama berakhir." },
+                    { type: "paragraph", text: "Marquez mengatakan keputusannya tidak dipicu satu kejadian tunggal. Kondisi fisik dan cedera yang menumpuk menjadi alasan utama. Dalam enam tahun terakhir, lengan dan bahu kanannya telah menjalani tujuh operasi. Gangguan penglihatan ganda atau diplopia juga kembali muncul setelah kecelakaan di Mandalika pada 2025, lalu terulang seusai insiden highside di Le Mans pada 2026. Setelah seri Prancis tersebut, ia kembali menjalani operasi bahu kanan." },
+                    { type: "paragraph", text: "Marquez juga mengaku mulai merasakan takut, tetapi menegaskan bahwa rasa takut itu bukan terhadap sepeda motor ataupun kecepatan." },
+                    { type: "quote", text: "“Bukan takut pada motornya, bukan pula takut pada kecepatannya,” ujar Marquez." },
+                    { type: "paragraph", text: "Meski memutuskan berhenti, kecintaannya terhadap balap tidak berubah. “Sepeda motor adalah, dan akan selalu menjadi, hasrat terbesar saya,” katanya. Manajer tim Ducati, Davide Tardozzi, mendukung keputusan tersebut dan menilai Marquez telah mengambil langkah yang tepat." },
+                    { type: "subheading", text: "Menutup Karier dengan Podium di Valencia" },
+                    { type: "paragraph", text: "Perjalanan menuju gelar 2026 tidak selalu mulus. Pada awal musim, Marquez kesulitan menembus podium dan sempat meragukan kemampuannya sendiri hingga isu pensiun mengemuka. Keadaan berbalik pada Juni, ketika ia meraih kemenangan balapan utama pertamanya musim itu di GP Hungaria. Performanya kemudian membawanya kembali ke persaingan gelar hingga akhirnya menjadi juara." },
+                    { type: "paragraph", text: "Di Sirkuit Ricardo Tormo, Marquez tampil dengan motor berkelir merah-emas dan helm emas. Para pembalap, tim, dan penggemar memberikan penghormatan dalam suasana emosional. Ia sempat memimpin setelah start dengan baik, sebelum Raul Fernandez mengambil alih posisi terdepan pada lap kedua dan bertahan hingga finis." },
+                    { type: "paragraph", text: "Marquez menyelesaikan balapan di posisi kedua, terpaut 2,200 detik dari Fernandez, sementara Pedro Acosta finis ketiga. Meski tidak menang, ia menutup karier dengan podium ke-135 di kelas utama." },
+                    { type: "paragraph", text: "Marquez mengakhiri musim terakhirnya di puncak klasemen dengan 459 poin, unggul 40 poin atas Marco Bezzecchi yang menjadi runner-up dengan 419 poin. Jorge Martin berada di peringkat ketiga dengan 416 poin, disusul Pedro Acosta dengan 334 poin dan Ai Ogura dengan 325 poin." },
+                    { type: "subheading", text: "Perjalanan Panjang Menuju Puncak" },
+                    { type: "paragraph", text: "Gelar dunia pertama Marquez datang dari kelas 125cc pada 2010. Dua tahun kemudian, ia menjadi juara Moto2. Pada 2013, Marquez naik ke kelas utama bersama Repsol Honda dan langsung merebut gelar pada musim debutnya. Ia kembali menjadi juara pada 2014, lalu mencatat empat gelar beruntun pada 2016 hingga 2019." },
+                    { type: "paragraph", text: "Kecelakaan pada 2020 mengubah arah kariernya dan membuka periode pemulihan panjang. Menurut CNN Indonesia, Marquez bahkan sempat mempertimbangkan pensiun pada 2022, menjelang operasi keempat pada lengan kanannya." },
+                    { type: "paragraph", text: "Pada musim 2024, ia mengambil langkah besar dengan bergabung bersama Gresini Racing, tim satelit Ducati. Performanya di sana mengantarnya ke tim pabrikan Ducati, tempat ia merebut gelar pada 2025 dan 2026." },
+                    { type: "paragraph", text: "Marquez meninggalkan MotoGP dengan 10 gelar dunia: delapan di kelas utama serta masing-masing satu di kelas 125cc dan Moto2. Namun, warisannya tidak hanya berupa angka. Kebangkitannya setelah bertahun-tahun bergulat dengan cedera menjadi bagian penting dari sejarah balap motor. Ia pergi bukan sebagai pembalap yang memudar, melainkan sebagai juara dunia." }
                 ]
             },
             {
                 id: 2,
                 title: "WOMEN’S MARCH JAKARTA 2026 SUARAKAN KESETARAAN, TUNTUT PERLINDUNGAN LGBT!",
-                category: "Social & Politik",
+                category: "Politik",
                 author: "Rifqy",
                 date: "9 November 2026",
                 readTime: "4 min read",
@@ -369,7 +393,7 @@
             {
                 id: 3,
                 title: "AKSI DEMONSTRASI 10 NOVEMBER DI TITIK NOL KILOMETER YOGYAKARTA",
-                category: "Social & Politik",
+                category: "Politik",
                 author: "Faiz Dwi Yahya",
                 date: "10 November 2026",
                 readTime: "4 min read",
@@ -453,35 +477,421 @@
             },
             {
                 id: 6,
-                title: "Skena Mode Subkultur: Pakaian Bekas (Thrifting) Menjadi Mode Utama",
-                category: "Lifestyle",
-                author: "Rian Febrian",
-                date: "17 Sep 2026",
-                readTime: "4 min read",
-                likes: 630,
-                image: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=800&q=80",
-                caption: "Pencarian busana vintage langka di pasar loak perkotaan.",
-                featured: false,
-                summary: "Kebutuhan akan fashion berkelanjutan mendorong pakaian bekas menjadi bagian dari gaya busana harian.",
+                title: "Pascademonstrasi Mahasiswa Papua, Aktivitas Wisatawan di Malioboro dan Titik Nol Kilometer Kembali Normal",
+                category: "Politik",
+                author: "NathanDwitama",
+                date: "1 Desember 2026",
+                readTime: "3 min read",
+                likes: 4,
+                image: "/gambar/demopapua",
+                caption: "Foto dokumentasi Tim InsightFeeds",
+                featured: true,
+                summary: "Aktivitas wisata dan perekonomian di Malioboro serta Titik Nol Kilometer berangsur normal setelah demonstrasi mahasiswa Papua.",
                 content: [
-                    { type: "paragraph", text: "Thrifting bukan lagi sekadar pilihan hemat, melainkan pernyataan gaya hidup berkelanjutan dan pencarian identitas yang unik. Gen-Z menolak *fast fashion* demi pakaian langka yang memiliki cerita masa lalu." }
+                    { type: "paragraph", text: "YOGYAKARTA – Aktivitas masyarakat dan wisatawan di kawasan Malioboro dan Titik Nol Kilometer Yogyakarta kembali berlangsung normal setelah sempat terganggu akibat kericuhan dalam demonstrasi mahasiswa Papua pada Selasa (1/12/2026). Memasuki malam hari, kondisi di dua kawasan yang menjadi pusat aktivitas masyarakat dan pariwisata itu terpantau mulai kondusif." },
+                    { type: "paragraph", text: "Berdasarkan pantauan di lokasi, Malioboro dan Titik Nol Kilometer kembali dipadati pengunjung. Sejumlah wisatawan terlihat berjalan menyusuri trotoar, menikmati suasana malam, dan menghabiskan waktu bersama keluarga maupun kerabat. Kawasan wisata yang sebelumnya terdampak demonstrasi mulai kembali dimanfaatkan masyarakat seperti biasa." },
+                    { type: "subheading", text: "Aktivitas Ekonomi Berangsur Pulih" },
+                    { type: "paragraph", text: "Kegiatan perekonomian di sekitar kawasan tersebut juga berangsur pulih. Sejumlah pelaku usaha dan penyedia jasa transportasi wisata mulai kembali beraktivitas. Kondisi ini menjadi tanda bahwa kehidupan masyarakat di Malioboro perlahan kembali berjalan setelah sempat terganggu oleh situasi yang kurang kondusif." },
+                    { type: "paragraph", text: "Meski situasi mulai membaik, sebagian warga masih memastikan keamanan kawasan sebelum kembali bekerja. Salah satunya Saptono, pengemudi becak yang biasa beroperasi di Malioboro. Ia mengaku baru kembali mangkal sekitar pukul 19.00 WIB setelah menunggu hingga situasi di sekitar kawasan dinilai aman dan terkendali." },
+                    { type: "paragraph", text: "Saptono menunda aktivitasnya setelah demonstrasi sebelumnya diwarnai kericuhan. Sebagai pengemudi becak yang menggantungkan penghasilan pada aktivitas wisatawan, kondisi keamanan menjadi pertimbangan penting sebelum kembali bekerja. Ia ingin memastikan situasi di lapangan memungkinkan agar dapat menjalankan pekerjaannya dengan tenang." },
+                    { type: "paragraph", text: "Kembalinya pengemudi becak seperti Saptono turut menandai pemulihan ekonomi masyarakat di kawasan wisata Malioboro. Jasa transportasi tradisional tidak hanya menjadi sarana mobilitas wisatawan, tetapi juga sumber penghidupan bagi masyarakat setempat." },
+                    { type: "subheading", text: "Kawasan Kembali Kondusif" },
+                    { type: "paragraph", text: "Hingga malam hari, suasana di Malioboro dan Titik Nol Kilometer terpantau kondusif. Aktivitas pengunjung kembali terlihat dan masyarakat mulai menjalankan kegiatan sehari-hari tanpa gangguan berarti. Kondisi ini menandai berangsur pulihnya aktivitas sosial dan ekonomi di salah satu kawasan wisata utama Yogyakarta setelah demonstrasi mahasiswa Papua." }
                 ]
             }, {
                 id: 7,
-                title: "Desain Tata Kota Modern",
-                category: "Lifestyle",
-                author: "Surya Bagas",
-                date: "23 Sep 2026",
+                title: "Perjalanan Panjang Pak Sumadi Bertahan Berjualan Wedang Ronde di Mlati",
+                category: "Kuliner",
+                author: "NathanDwitama",
+                date: "5 Desember 2026",
                 readTime: "3 min read",
-                likes: 472,
-                image: "/gambar/mobil.jpg",
-                caption: "Elemen beton terekspos menjadi ciri khas arsitektur brutalist kontemporer.",
-                featured: false,
-                summary: "Gaya arsitektur brutalist dengan material telanjang kembali diadopsi oleh ruang-ruang kreatif publik.",
+                likes: 4,
+                image: "/gambar/wedangronde",
+                caption: "Foto dokumentasi Tim InsightFeeds",
+                featured: true,
+                summary: "Perjalanan Pak Sumadi mempertahankan usaha wedang ronde di sudut SPBU Mlati selama puluhan tahun.",
                 content: [
-                    { type: "paragraph", text: "Brutalisme arsitektur kini bukan lagi dianggap dingin atau kaku. Sebaliknya, bentuk-bentuk geometris tegas dan struktur beton terekspos dinilai mewakili transparansi dan kejujuran dalam desain." },
-                    { type: "subheading", text: "Ruang Publik yang Berdaya Saing" },
-                    { type: "paragraph", text: "Banyak kafe, galeri seni, dan hub kreatif di kota-kota besar memanfaatkan estetika ini untuk menciptakan kontras dramatis dengan vegetasi hijau perkotaan." }
+                    { type: "paragraph", text: "YOGYAKARTA – (5/12/2026) Kepulan uap hangat perlahan keluar dari sebuah gerobak sederhana di sudut SPBU Mlati. Di bawah cahaya lampu yang menerangi gerobaknya, seorang pria paruh baya tampak sibuk menyiapkan semangkuk ronde untuk pembeli. Tangannya bergerak di antara wadah-wadah bahan dagangan, sementara suasana malam di sekitarnya terus berjalan. Bagi sebagian orang, gerobak tersebut mungkin hanya menjadi tempat singgah untuk membeli minuman hangat. Namun, bagi Sumadi, atau yang akrab disapa Pak Sumadi, tempat itu merupakan bagian dari perjalanan hidup yang telah ia jalani selama puluhan tahun." },
+                    { type: "paragraph", text: "Di usianya yang kini menginjak 60 tahun, Pak Sumadi masih aktif berjualan ronde. Di tengah perubahan zaman, kondisi ekonomi, hingga meningkatnya harga kebutuhan pokok, ia tetap mempertahankan usahanya. Gerobak yang kini menempati salah satu sudut SPBU Mlati tersebut bukan sekadar tempat mencari penghasilan, melainkan saksi perjalanan panjangnya sebagai seorang pedagang yang terus berusaha bertahan." },
+                    { type: "paragraph", text: "Perjalanan Pak Sumadi berjualan ronde telah melewati beberapa lokasi di Yogyakarta. Ia mengawali aktivitas berdagangnya di kawasan Kota Yogyakarta, tidak jauh dari Malioboro. Kawasan yang dikenal ramai oleh aktivitas masyarakat dan wisatawan tersebut menjadi salah satu tempat awal dirinya menjalankan usaha." },
+                    { type: "paragraph", text: "Namun, perjalanan tersebut tidak berhenti di sana. Pada 1998, Pak Sumadi memutuskan untuk berpindah lokasi berjualan ke sekitar gapura yang berada di sebelah SPBU Mlati. Perpindahan tersebut menjadi bagian dari perjalanan usahanya dalam menemukan tempat untuk melanjutkan aktivitas berdagang." },
+                    { type: "paragraph", text: "Waktu terus berjalan hingga akhirnya pada 2014, Pak Sumadi mendapatkan tawaran untuk menempati lahan di sudut area SPBU Mlati. Kesempatan tersebut kemudian ia manfaatkan untuk melanjutkan usahanya di lokasi yang hingga sekarang masih ditempatinya." },
+                    { type: "paragraph", text: "Sejak saat itu, gerobak ronde miliknya menjadi bagian dari suasana malam di kawasan tersebut. Selama bertahun-tahun, ia tetap menjalankan rutinitas berjualan di lokasi yang sama. Di tengah perkembangan lingkungan sekitar, Pak Sumadi masih mempertahankan keberadaan usaha kecilnya." },
+                    { type: "paragraph", text: "Bertahan selama puluhan tahun tentu bukan perkara mudah. Salah satu tantangan yang kini dihadapi Pak Sumadi adalah meningkatnya harga bahan baku. Kenaikan tersebut secara langsung memengaruhi biaya yang harus dikeluarkan untuk menyediakan dagangannya. Sebagai pedagang, ia perlu menyesuaikan harga jual agar usahanya tetap dapat berjalan." },
+                    { type: "paragraph", text: "Saat ini, satu porsi ronde milik Pak Sumadi dibanderol dengan harga Rp8.000. Penyesuaian harga tersebut dilakukan seiring meningkatnya biaya bahan baku. Meski demikian, ia tidak lantas mengurangi perhatian terhadap kualitas bahan yang digunakan. Baginya, menjaga kualitas dagangan tetap menjadi hal penting yang harus dipertahankan." },
+                    { type: "paragraph", text: "Keputusan untuk tetap menjaga kualitas di tengah kenaikan biaya menjadi salah satu hal yang menarik dari perjalanan usahanya. Dalam menjalankan usaha kecil, pedagang kerap dihadapkan pada pilihan antara menekan biaya produksi atau mempertahankan kualitas produk. Pak Sumadi memilih untuk tetap menjaga kualitas bahan yang digunakan, meskipun harus melakukan penyesuaian terhadap harga jual." },
+                    { type: "paragraph", text: "Pilihan tersebut tampaknya tidak membuat minat pembeli terhadap dagangannya surut. Hingga kini, ronde yang dijual Pak Sumadi masih ramai dikunjungi pembeli. Keadaan tersebut menunjukkan bahwa keberadaan pelanggan masih menjadi bagian penting dalam keberlangsungan usaha yang telah ia jalankan selama bertahun-tahun." },
+                    { type: "paragraph", text: "Di balik kesederhanaan gerobaknya, terdapat usaha untuk mempertahankan kepercayaan pembeli. Ia tidak hanya berupaya menyediakan ronde dengan harga yang dapat diterima, tetapi juga menjaga kualitas yang selama ini menjadi bagian dari dagangannya. Konsistensi tersebut menjadi salah satu hal yang membuat usahanya tetap bertahan di tengah berbagai perubahan." },
+                    { type: "paragraph", text: "Jika melihat perjalanan dari kawasan sekitar Malioboro hingga menetap di sudut SPBU Mlati, terdapat banyak perubahan yang telah dilalui Pak Sumadi. Perpindahan lokasi, pergantian waktu, hingga kondisi ekonomi yang terus berkembang menjadi bagian dari perjalanan panjangnya. Namun, satu hal yang masih sama adalah kesediaannya untuk terus menjalankan usaha tersebut." },
+                    { type: "paragraph", text: "Kini, di usianya yang ke-60 tahun, Pak Sumadi masih menghabiskan waktunya di balik gerobak ronde. Di bawah penerangan lampu sederhana, ia tetap melayani pembeli yang datang untuk menikmati sajian hangat. Kepulan uap dari dagangannya menjadi pemandangan yang akrab di sekitar gerobak tersebut, terutama ketika malam mulai terasa semakin larut." },
+                    { type: "paragraph", text: "Kisah Pak Sumadi memperlihatkan bahwa mempertahankan sebuah usaha bukan hanya tentang seberapa besar keuntungan yang diperoleh, tetapi juga tentang konsistensi dalam menjalani pekerjaan dan menjaga kualitas di tengah perubahan. Selama puluhan tahun, ia telah melewati berbagai fase perjalanan sebagai pedagang, dan hingga kini masih memilih untuk bertahan." },
+                    { type: "paragraph", text: "Bagi pembeli, semangkuk ronde mungkin hanya menjadi pilihan sederhana untuk menghangatkan tubuh pada malam hari. Namun, di balik setiap porsi yang disajikan, ada perjalanan panjang seorang pedagang yang terus menjaga usahanya. Dari Malioboro hingga Mlati, Pak Sumadi membuktikan bahwa sebuah usaha sederhana dapat terus hidup selama ada kemauan untuk menjaganya." }
+                ]
+            },
+            {
+                id: 8,
+                title: "Hoaks Penunjukan Mayjen Fuad sebagai Sekretaris Kabinet oleh Presiden Prabowo",
+                category: "Berita",
+                author: "Razqa",
+                date: "8 Desember 2026",
+                readTime: "2 min read",
+                likes: 4,
+                image: "/gambar/fotohoaks",
+                caption: "Foto dokumentasi ANTARA",
+                featured: false,
+                summary: "Klaim penunjukan Mayjen Fuad sebagai Sekretaris Kabinet adalah hoaks satir; Teddy Indra Wijaya masih menjabat.",
+                content: [
+                    { type: "paragraph", text: "Jakarta – Beredar unggahan di media sosial TikTok yang mengklaim bahwa Presiden Prabowo Subianto resmi menunjuk seorang perwira tinggi TNI berpangkat Mayor Jenderal (Mayjen) bernama Fuad untuk menggantikan Teddy Indra Wijaya sebagai Sekretaris Kabinet. Unggahan tersebut menampilkan gambar Prabowo sedang berjabat tangan dengan seorang pria berseragam TNI yang memiliki tanda nama “FUAD”." },
+                    { type: "paragraph", text: "Berdasarkan hasil penelusuran ANTARA pada 5 Desember 2026, klaim tersebut dinyatakan tidak benar atau hoaks. Sosok Mayjen Fuad yang ditampilkan dalam unggahan merupakan karakter fiktif dari budaya meme internet yang dikenal dengan nama Fuad Sparta atau Mas Fuad, bukan seorang pejabat militer yang ditunjuk sebagai Sekretaris Kabinet." },
+                    { type: "paragraph", text: "Karakter Mas Fuad kerap muncul bersama tokoh parodi lainnya, seperti Mas Amba dan Mas Rusdi, di berbagai platform media sosial. Figur tersebut kemudian dikembangkan oleh komunitas kreator meme Indonesia menjadi karakter fiktif dengan berbagai nama dan latar cerita yang dilebih-lebihkan untuk tujuan humor." },
+                    { type: "paragraph", text: "Selain itu, gambar yang digunakan dalam unggahan tersebut juga terindikasi kuat merupakan hasil buatan kecerdasan buatan atau Artificial Intelligence (AI). Berdasarkan pemeriksaan menggunakan perangkat Hive Moderation, gambar tersebut memiliki kemungkinan sebesar 87,4 persen merupakan hasil buatan AI." },
+                    { type: "paragraph", text: "Penelusuran melalui situs resmi Sekretariat Kabinet juga menunjukkan bahwa Teddy Indra Wijaya masih tercatat menjabat sebagai Sekretaris Kabinet. Sebelumnya, Teddy dilantik oleh Presiden Prabowo pada 21 Oktober 2024 di Istana Negara, Jakarta, berdasarkan Keputusan Presiden Nomor 143/P Tahun 2024." },
+                    { type: "paragraph", text: "Hingga penelusuran dilakukan pada 5 Desember 2026, tidak ditemukan keputusan presiden maupun pengumuman resmi dari Istana mengenai pemberhentian Teddy Indra Wijaya dari jabatannya. Dengan demikian, informasi mengenai penunjukan Mayjen Fuad sebagai Sekretaris Kabinet merupakan hoaks satir yang menggunakan karakter fiktif dan gambar yang terindikasi dibuat menggunakan AI." }
+                ]
+            },
+            {
+                id: 9,
+                title: "Wisata Tebing dengan Wahana di Tepi Laut, Gesing Wonderland Jadi Destinasi Menarik di Gunungkidul",
+                category: "Wisata",
+                author: "Rifqy",
+                date: "7 Desember 2026",
+                readTime: "2 min read",
+                likes: 4,
+                image: "/gambar/fotogesing",
+                caption: "Foto dokumentasi Tim InsightFeeds",
+                featured: false,
+                summary: "Gesing Wonderland menawarkan panorama laut, wahana rekreasi, dan spot foto di kawasan Pantai Gesing, Gunungkidul.",
+                content: [
+                    { type: "paragraph", text: "GUNUNGKIDUL, Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta, dikenal memiliki beragam destinasi wisata alam, khususnya kawasan pantai dengan panorama laut selatan. Salah satu destinasi yang menawarkan pengalaman berbeda adalah Gesing Wonderland, yang berada di kawasan Pantai Gesing, Kalurahan Girikarto, Kapanewon Panggang." },
+                    { type: "paragraph", text: "Gesing Wonderland menghadirkan konsep wisata rekreasi yang memadukan panorama laut dengan berbagai wahana permainan. Berada di kawasan tebing, tempat ini menawarkan pemandangan laut selatan yang dapat dinikmati pengunjung dari sejumlah sudut kawasan wisata." },
+                    { type: "paragraph", text: "Salah satu daya tariknya adalah wahana bianglala yang memberikan pengalaman menikmati pemandangan laut dari ketinggian. Selain itu, tersedia pula berbagai wahana permainan dan area yang dapat dimanfaatkan pengunjung untuk bersantai." },
+                    { type: "paragraph", text: "Tidak hanya menawarkan wahana permainan, Gesing Wonderland juga memiliki sejumlah spot foto dengan desain menarik. Salah satunya adalah area santai dengan bangunan berbentuk kapsul berwarna-warni yang menjadi daya tarik tersendiri bagi pengunjung." },
+                    { type: "paragraph", text: "Salah seorang pengunjung, Kurniawan (28), yang ditemui pada 29 November 2026, menyampaikan kesan positifnya selama berkunjung ke Gesing Wonderland. Menurutnya, kawasan wisata tersebut memiliki suasana yang nyaman dengan banyak pepohonan dan tempat teduh sehingga pengunjung tidak terlalu merasakan panas." },
+                    { type: "quote", text: "“Tempatnya bagus, tidak terlalu panas karena banyak pohon dan tempat berteduh. Spot fotonya juga banyak, apalagi ada bianglala yang menjadi salah satu daya tarik di sini,” ungkap Kurniawan." },
+                    { type: "paragraph", text: "Perpaduan antara panorama alam, suasana yang nyaman, wahana rekreasi, dan berbagai spot foto menjadikan Gesing Wonderland sebagai salah satu alternatif destinasi wisata bagi masyarakat yang ingin menikmati suasana berbeda di kawasan Gunungkidul." },
+                    { type: "paragraph", text: "Bagi wisatawan yang ingin berkunjung, Gesing Wonderland berlokasi di kawasan Pantai Gesing, Girikarto, Panggang, Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta." }
+                ]
+            },
+            {
+                id: 10,
+                title: "Berburu Barang Lawas di Tengah Gemerlap Malam Pasar Senthir Yogyakarta",
+                category: "Wisata",
+                author: "Faiz Dwi Yahya",
+                date: "8 November 2026",
+                readTime: "2 min read",
+                likes: 4,
+                image: "/gambar/fotopasar",
+                caption: "Foto dokumentasi Tim InsightFeeds",
+                featured: false,
+                summary: "Pasar Senthir menawarkan pengalaman berburu barang lawas di tengah suasana malam Yogyakarta.",
+                content: [
+                    { type: "paragraph", text: "YOGYAKARTA, 8 November 2026 – Ketika sebagian aktivitas perdagangan mulai berakhir, suasana berbeda justru muncul di kawasan selatan Pasar Beringharjo, Yogyakarta. Deretan lapak mulai dipenuhi berbagai barang bekas dan koleksi lawas yang menarik perhatian pengunjung. Tempat tersebut dikenal sebagai Pasar Senthir, salah satu pasar malam yang menjadi tujuan berburu barang unik di Yogyakarta." },
+                    { type: "paragraph", text: "Pasar Senthir berlokasi di Jalan Pabringan, kawasan Ngupasan, Gondomanan. Pasar ini memanfaatkan area yang pada siang hari digunakan sebagai tempat parkir, kemudian berubah menjadi deretan lapak pedagang ketika malam tiba." },
+                    { type: "paragraph", text: "Berbagai barang ditawarkan di pasar ini, mulai dari pakaian, jam tangan, buku, kaset pita, kamera analog, hingga peralatan elektronik dan barang antik. Keberagaman tersebut memberikan pengalaman tersendiri bagi pengunjung yang ingin mencari barang dengan bentuk dan karakter berbeda dari produk yang biasa ditemukan di toko modern." },
+                    { type: "paragraph", text: "Salah satu daya tarik Pasar Senthir adalah kebebasan pengunjung untuk melihat-lihat barang sekaligus melakukan tawar-menawar secara langsung dengan pedagang. Aktivitas tersebut menjadi bagian dari pengalaman berbelanja yang masih melekat pada suasana pasar tradisional." },
+                    { type: "paragraph", text: "Bagi Agung, salah satu pengunjung Pasar Senthir, keberadaan pasar ini menjadi salah satu daya tarik tersendiri di tengah kehidupan malam Yogyakarta." },
+                    { type: "paragraph", text: "Pasar Senthir tidak hanya menjadi tempat berlangsungnya transaksi jual beli, tetapi juga memperlihatkan bagaimana barang-barang lama masih memiliki daya tarik bagi masyarakat. Di antara perkembangan pusat perbelanjaan modern, pasar ini tetap mempertahankan karakter perdagangan malam yang menawarkan pengalaman berbeda bagi pengunjung." },
+                    { type: "paragraph", text: "Keberadaan Pasar Senthir menjadi pengingat bahwa sesuatu yang lama tidak selalu kehilangan nilainya. Melalui berbagai barang yang diperjualbelikan, pasar ini menawarkan pengalaman berburu sekaligus kesempatan menemukan kembali benda-benda yang memiliki cerita tersendiri." }
+                ]
+            },
+            {
+                id: 11,
+                title: "Intip Fasilitas Empire Gym Maguwoharjo, dari Fitness hingga Sauna",
+                category: "Olahraga",
+                author: "Rifqy",
+                date: "8 November 2026",
+                readTime: "3 min read",
+                likes: 4,
+                image: "/gambar/fotogym",
+                caption: "Foto dokumentasi Tim InsightFeeds",
+                featured: false,
+                summary: "Empire Gym di Maguwoharjo menawarkan fasilitas fitness, latihan HYROX, dan sauna.",
+                content: [
+                    { type: "paragraph", text: "SLEMAN – Memiliki tempat olahraga dengan fasilitas lengkap menjadi salah satu pertimbangan bagi masyarakat yang ingin menjaga kebugaran tubuh. Di kawasan Maguwoharjo, Sleman, terdapat Empire Gym yang menawarkan beragam fasilitas olahraga dalam bangunan tiga lantai." },
+                    { type: "paragraph", text: "Empire Gym menyediakan berbagai peralatan fitness untuk menunjang aktivitas olahraga pengunjung. Mulai dari peralatan latihan beban hingga treadmill untuk latihan kardio. Selain itu, tersedia pula area khusus untuk latihan HYROX yang dilengkapi lintasan rumput sintetis dan sejumlah peralatan pendukung latihan fungsional." },
+                    { type: "paragraph", text: "Tidak hanya berfokus pada aktivitas olahraga, Empire Gym juga menyediakan fasilitas sauna yang dapat dimanfaatkan pengunjung sebagai bagian dari pengalaman kebugaran setelah berlatih." },
+                    { type: "paragraph", text: "Dari sisi fasilitas penunjang, tempat ini dilengkapi dengan sejumlah kamar mandi untuk memenuhi kebutuhan pengunjung. Ketersediaan fasilitas tersebut turut menunjang kenyamanan selama melakukan aktivitas olahraga." },
+                    { type: "paragraph", text: "Menariknya, Empire Gym juga menawarkan harga keanggotaan yang terjangkau. Tersedia pula penawaran harga khusus bagi mahasiswa dan pelajar. Hal ini dapat menjadi alternatif bagi kalangan muda yang ingin mulai menjalani rutinitas olahraga tanpa harus mengeluarkan biaya terlalu besar." },
+                    { type: "paragraph", text: "Dengan berbagai fasilitas yang tersedia, mulai dari area fitness, latihan HYROX, hingga sauna, Empire Gym menjadi salah satu alternatif tempat berolahraga bagi masyarakat di kawasan Maguwoharjo dan sekitarnya." }
+                ]
+            },
+            {
+                id: 12,
+                title: "Pameran Besar Sekaring Urip Hadirkan 46 Pameris Fotografi di Sangkring Art Space",
+                category: "Seni",
+                author: "Faiz Dwi Yahya",
+                date: "6 Desember 2026",
+                readTime: "4 min read",
+                likes: 7,
+                image: "/gambar/fotopameran.png",
+                caption: "Foto dokumentasi Tim InsightFeeds",
+                featured: false,
+                summary: "Pameran Sekaring Urip menghadirkan karya fotografi dari 46 pameris di Sangkring Art Space.",
+                content: [
+                    { type: "paragraph", text: "Yogyakarta – Kelompok Studi Mahasiswa (KSM) Fotografi Komunikasi (Fotkom) 401 UPN “Veteran” Yogyakarta menggelar Pameran Besar bertajuk Sekaring Urip di Sangkring Art Space, Bantul, Daerah Istimewa Yogyakarta. Pameran yang berlangsung pada 4–6 Desember 2026 ini menghadirkan puluhan karya fotografi dari mahasiswa yang tergabung sebagai pameris." },
+                    { type: "paragraph", text: "Ketua Pelaksana Pameran, Mufid Yudha, menjelaskan bahwa Sekaring Urip berarti bunga kehidupan. Pameran ini mengangkat tiga fase perjalanan manusia, yaitu tumbuh, mekar, dan layu. Ketiga fase tersebut menjadi dasar konsep yang kemudian direpresentasikan oleh para pameris ke dalam berbagai karya fotografi." },
+                    { type: "paragraph", text: "Pameran ini diikuti oleh 46 pameris. Setiap peserta bebas menampilkan karya fotografi sesuai ide dan kreasi mereka, dengan interpretasi yang berbeda terhadap tema besar yang diangkat. Keberagaman karya tersebut memberikan gambaran mengenai berbagai sudut pandang mahasiswa dalam memaknai perjalanan kehidupan." },
+                    { type: "paragraph", text: "Karya-karya yang ditampilkan mengacu pada tema Sekaring Urip dengan subtema Retakan dan Penerimaan, Mekar dan Bertumbuh, serta Perjalanan dari Kehidupan. Pameran ini menjadi representasi bagaimana pengalaman dan perubahan dalam kehidupan manusia dapat dituangkan melalui medium fotografi." },
+                    { type: "paragraph", text: "Melalui penyelenggaraan Sekaring Urip, Fotkom 401 menghadirkan ruang apresiasi bagi karya fotografi mahasiswa sekaligus menjadi wadah untuk menyampaikan gagasan dan interpretasi visual. Pameran ini juga menjadi kesempatan bagi pengunjung untuk mengenal lebih dekat proses kreatif serta karya-karya fotografi yang dihasilkan oleh mahasiswa." }
+                ]
+            },
+            {
+                id: 13,
+                title: "Hujan Deras Disertai Angin Kencang Terjang Purwomartani, Sejumlah Atap Rumah Warga Rusak",
+                category: "Bencana",
+                author: "Rifqy",
+                date: "5 Desember 2026",
+                readTime: "4 min read",
+                likes: 7,
+                image: "/gambar/fotobencana",
+                caption: "Foto dokumentasi Tim InsightFeeds",
+                featured: false,
+                summary: "Hujan deras dan angin kencang di Purwomartani merusak sejumlah bangunan dan atap rumah warga.",
+                content: [
+                    { type: "paragraph", text: "SLEMAN – Hujan deras disertai angin kencang menerjang wilayah Purwomartani, Kapanewon Kalasan, Kabupaten Sleman, pada Senin (30/11/2026) sore. Peristiwa tersebut mengakibatkan sejumlah bangunan mengalami kerusakan, termasuk atap rumah warga yang terangkat hingga beterbangan akibat kuatnya terpaan angin." },
+                    { type: "paragraph", text: "Salah seorang warga setempat, Edi (58), mengatakan bahwa hujan turun dengan intensitas sangat deras sejak sekitar pukul 17.30 WIB hingga menjelang Magrib. Kondisi tersebut juga disertai angin kencang yang membuat situasi di sekitar permukiman warga cukup mengkhawatirkan." },
+                    { type: "quote", text: "“Hujannya deras sekali, mulai sekitar pukul setengah enam sore sampai Magrib. Anginnya juga cukup kencang,” ujar Edi." },
+                    { type: "paragraph", text: "Selain hujan deras dan angin kencang, warga juga mengalami pemadaman listrik sejak sekitar pukul 17.30 WIB hingga pukul 00.00 WIB. Kondisi tersebut turut mengganggu aktivitas masyarakat pada malam hari." },
+                    { type: "paragraph", text: "Dampak cuaca ekstrem ini tidak hanya dirasakan di permukiman warga. Sejumlah titik di wilayah Purwomartani juga dilaporkan mengalami kerusakan, termasuk bangunan dan fasilitas umum." },
+                    { type: "paragraph", text: "Peristiwa tersebut menjadi pengingat bagi masyarakat untuk meningkatkan kewaspadaan terhadap potensi cuaca ekstrem, khususnya hujan lebat yang disertai angin kencang." }
+                ]
+            },
+            {
+                id: 14,
+                title: "HRC Apresiasi Prestasi Veda Ega Pratama di Moto3 2026",
+                category: "Olahraga",
+                author: "Rifqy",
+                date: "5 Desember 2026",
+                readTime: "4 min read",
+                likes: 7,
+                image: "/gambar/fotoveda.png",
+                caption: "Foto @veda_54",
+                featured: false,
+                summary: "HRC mengapresiasi Veda Ega Pratama setelah ia finis kedua di klasemen Rookie of the Year Moto3 2026.",
+                content: [
+                    { type: "paragraph", text: "JAKARTA – Pembalap muda Indonesia, Veda Ega Pratama, mendapat apresiasi dari Honda Racing Corporation (HRC) setelah menorehkan prestasi gemilang pada musim debutnya di ajang Moto3 2026. Pembalap asal Gunungkidul, Daerah Istimewa Yogyakarta, tersebut berhasil menempati posisi kedua dalam klasemen Rookie of the Year atau pembalap pendatang baru terbaik." },
+                    { type: "paragraph", text: "Pencapaian tersebut menjadi catatan positif bagi Veda yang baru menjalani musim pertamanya di kejuaraan dunia Moto3 bersama Honda Team Asia. Tidak hanya bersaing dengan para pembalap debutan, Veda juga mampu menunjukkan daya saing di tengah persaingan pembalap yang lebih berpengalaman." },
+                    { type: "paragraph", text: "Sepanjang musim 2026, Veda berhasil mengumpulkan 148 poin dan mengakhiri kompetisi di posisi ketujuh klasemen akhir Moto3. Hasil tersebut sekaligus menjadikannya salah satu pembalap dengan performa terbaik dari kawasan Asia pada musim ini." },
+                    { type: "paragraph", text: "Penampilan impresif Veda juga terlihat melalui keberhasilannya dua kali naik podium. Prestasi pertama diraihnya ketika finis di posisi ketiga pada Grand Prix (GP) Brasil. Hasil tersebut menjadi momen bersejarah karena Veda tercatat sebagai pembalap Indonesia pertama yang berhasil meraih podium dalam ajang Grand Prix balap motor." },
+                    { type: "paragraph", text: "Tidak berhenti di situ, Veda kembali menunjukkan kemampuannya pada GP Malaysia dengan mengamankan posisi kedua. Dua hasil tersebut memperlihatkan konsistensinya dalam menghadapi persaingan di kelas Moto3, meskipun berstatus sebagai pembalap pendatang baru." },
+                    { type: "paragraph", text: "Selain raihan podium, Veda juga mencatatkan prestasi lain dengan merebut pole position pada sesi kualifikasi GP Australia. Hasil tersebut membuatnya berhak memulai balapan dari posisi terdepan. Namun, kesempatan untuk mengubah pole position menjadi kemenangan harus tertunda setelah balapan Moto3 Australia dibatalkan akibat kondisi cuaca ekstrem yang tidak memungkinkan perlombaan berlangsung." },
+                    { type: "paragraph", text: "Atas pencapaian tersebut, Honda Racing Corporation menyampaikan apresiasi melalui unggahan di media sosial resminya. HRC memberikan ucapan selamat kepada Veda atas keberhasilannya menempati posisi kedua dalam klasemen Rookie of the Year Moto3 2026." },
+                    { type: "paragraph", text: "Dalam unggahannya, HRC menyebut pencapaian tersebut sebagai prestasi yang luar biasa dan meminta Veda untuk bangga atas hasil yang telah diraihnya sepanjang musim." },
+                    { type: "paragraph", text: "Apresiasi dari HRC menjadi bentuk pengakuan atas perkembangan dan performa Veda selama menjalani musim debutnya. Terlebih, pembalap kelahiran Gunungkidul tersebut mampu bersaing dengan sejumlah pembalap muda dari berbagai negara dan menempatkan dirinya di jajaran pembalap kompetitif Moto3." },
+                    { type: "paragraph", text: "Keberhasilan Veda diharapkan dapat menjadi motivasi bagi perkembangan dunia balap motor Indonesia. Prestasinya menunjukkan bahwa pembalap muda Tanah Air memiliki peluang untuk bersaing di tingkat internasional melalui pembinaan, pengalaman, dan konsistensi dalam berkompetisi." },
+                    { type: "paragraph", text: "Dengan berakhirnya musim Moto3 2026, Veda kini telah melewati fase debutnya di kejuaraan dunia. Catatan dua podium, satu pole position, serta posisi kedua klasemen rookie menjadi modal penting untuk menghadapi tantangan pada musim berikutnya." }
+                ]
+            },
+            {
+                id: 15,
+                title: "Bad Guys 2 Tayang Perdana di JAFF 2026, Hadirkan Misi Baru yang Lebih Menegangkan",
+                category: "Film",
+                author: "Nathan",
+                date: "30 November 2026",
+                readTime: "4 min read",
+                likes: 7,
+                image: "/gambar/fotojaff",
+                caption: "Foto dokumentasi Tim InsightFeeds",
+                featured: false,
+                summary: "Bad Guys 2 menggelar screening perdana di JAFF 2026 sebelum tayang eksklusif di Vidio.",
+                content: [
+                    { type: "paragraph", text: "YOGYAKARTA – Vidio Original Series Bad Guys 2 menggelar screening perdana episode pertamanya dalam rangkaian Jogja-NETPAC Asian Film Festival (JAFF) 2026, Senin (30/11/2026). Penayangan tersebut menjadi kesempatan pertama bagi penonton untuk menyaksikan kelanjutan serial bergenre action yang sebelumnya telah menarik perhatian melalui musim pertamanya." },
+                    { type: "paragraph", text: "Screening yang berlangsung di Empire XXI ini memperkenalkan kembali karakter Jaka dan kelompok Bad Guys dalam cerita dengan konflik yang lebih kompleks. Melalui musim kedua, serial produksi Base Entertainment tersebut kembali menghadirkan perpaduan aksi, kriminalitas, dan drama personal yang menjadi bagian penting dalam alur ceritanya." },
+                    { type: "paragraph", text: "Bad Guys 2 melanjutkan kisah Jaka yang kembali terlibat dalam sebuah kasus penculikan anak. Ketika anak tetangganya menjadi korban penculikan, Jaka berusaha mengumpulkan kembali kelompok Bad Guys untuk melakukan pencarian sekaligus membongkar jaringan perdagangan manusia yang beroperasi di Medan." },
+                    { type: "paragraph", text: "Namun, misi penyelamatan tersebut tidak berjalan mudah. Di tengah upaya mengungkap jaringan kriminal, setiap anggota kelompok juga harus berhadapan dengan persoalan masa lalu dan luka pribadi yang belum terselesaikan. Konflik tersebut menjadi salah satu elemen yang membangun ketegangan dalam cerita musim kedua." },
+                    { type: "paragraph", text: "Serial ini kembali dibintangi sejumlah aktor ternama Indonesia, di antaranya Oka Antara sebagai Jaka, Randy Pangalila sebagai Haidar, Dwi Sasono sebagai Anton, Omara Esteghlal sebagai Elias, serta Maudy Effrosina sebagai Sekar. Selain itu, terdapat sejumlah pemeran lain seperti Teuku Rifnu Wikana, Roy Sungkono, Livi Ciananta, dan Verdi Solaiman yang turut memperkuat jajaran karakter dalam musim terbaru." },
+                    { type: "paragraph", text: "Sutradara William Chandra kembali dipercaya untuk menggarap serial ini. Kehadiran sejumlah karakter baru turut memberikan warna berbeda sekaligus memperluas konflik yang harus dihadapi kelompok Bad Guys." },
+                    { type: "paragraph", text: "Antusiasme terhadap penayangan perdana tersebut juga terlihat dari respons penonton yang hadir dalam screening. Salah satu penonton, Vitto, mengaku tertarik dengan kelanjutan cerita yang ditawarkan dalam musim kedua." },
+                    { type: "quote", text: "“Menurut saya, yang menarik dari Bad Guys adalah bagaimana karakter-karakternya memiliki latar belakang berbeda, tetapi harus bekerja sama untuk menyelesaikan sebuah masalah. Di musim kedua ini, konfliknya terasa lebih besar sehingga membuat penasaran dengan kelanjutan ceritanya,” ujarnya." },
+                    { type: "paragraph", text: "Setelah diperkenalkan melalui screening di JAFF 2026, Bad Guys 2 dijadwalkan resmi tayang secara eksklusif di platform streaming Vidio mulai 11 Desember 2026. Serial ini diproduksi dalam delapan episode yang akan membawa penonton mengikuti perjalanan Jaka dan kelompoknya menghadapi berbagai ancaman baru." },
+                    { type: "paragraph", text: "Melalui penayangan musim kedua ini, Vidio kembali menghadirkan serial lokal bergenre action dengan cerita kriminal yang dikemas melalui konflik antarkarakter. Kehadiran Bad Guys 2 diharapkan dapat menjadi salah satu tontonan yang menarik bagi penikmat serial aksi Indonesia menjelang akhir tahun 2026." }
+                ]
+            },
+            {
+                id: 16,
+                title: "SEPULUH TAHUN MENJAJAKAN ES JAIPONG, PAK NGADINO TETAP BERTAHAN DI KOTABARU!",
+                category: "Kuliner",
+                author: "Nathan",
+                date: "9 Desember 2026",
+                readTime: "4 min read",
+                likes: 10,
+                image: "/gambar/fotojaipong.jpg",
+                caption: "Foto Dokumentasi Team InsightFeeds",
+                featured: false,
+                summary: "Penjual Es Jaipong yang sudah bertahan 10 tahun.",
+                content: [
+                    { type: "paragraph", text: "YOGYAKARTA – (9/12/2026) Di tengah aktivitas kawasan Kotabaru, Yogyakarta, sebuah gerobak sederhana menjadi tempat Pak Ngadino menggantungkan penghidupannya. Berada tepat di samping Gereja Katolik Santo Antonius Padua, ia telah menjajakan Es Jaipong sejak 2016. Selama kurang lebih sepuluh tahun, usaha tersebut terus dijalaninya sebagai bagian dari perjalanan hidup." },
+                    { type: "paragraph", text: "Bagi sebagian orang, segelas es mungkin hanya menjadi pelepas dahaga di tengah cuaca panas. Namun, bagi Pak Ngadino, setiap gelas yang terjual memiliki arti tersendiri. Dari aktivitas sederhana tersebut, ia menjalani hari demi hari dengan harapan dapat terus mempertahankan usaha yang telah dibangunnya." },
+                    { type: "paragraph", text: "Perjalanan Pak Ngadino berjualan Es Jaipong dimulai pada 2016. Saat itu, ia memutuskan untuk menekuni usaha minuman tradisional tersebut. Kawasan Kotabaru menjadi tempatnya mencari pelanggan sekaligus menjalankan aktivitas perdagangan sehari-hari." },
+                    { type: "paragraph", text: "Selama bertahun-tahun berjualan, ia telah melewati berbagai perubahan situasi. Aktivitas kawasan yang terkadang ramai dan terkadang lebih lengang menjadi bagian dari dinamika yang harus dihadapinya. Meski demikian, ia tetap berusaha menjalankan usaha yang telah ditekuninya selama satu dekade." },
+                    { type: "paragraph", text: "Dalam wawancara, Pak Ngadino mengungkapkan bahwa berjualan Es Jaipong bukan sekadar aktivitas untuk memperoleh penghasilan, tetapi juga menjadi pekerjaan yang telah melekat dalam kesehariannya." },
+                    { type: "quote", text: "“Dari tahun 2016 saya sudah mulai berjualan di sini. Awalnya memang mencoba usaha ini, kemudian lama-kelamaan menjadi pekerjaan yang saya jalani setiap hari. Sudah cukup lama juga, jadi sekarang rasanya sudah menjadi bagian dari kehidupan sehari-hari,” ungkapnya." },
+                    { type: "paragraph", text: "Lokasi berjualan yang berada di kawasan Kotabaru turut mempertemukannya dengan beragam jenis pelanggan. Mulai dari masyarakat sekitar hingga orang-orang yang melintas di kawasan tersebut. Keberadaan gerobaknya di samping Gereja Katolik Santo Antonius Padua membuat tempat berjualannya cukup mudah dikenali oleh orang yang beraktivitas di sekitar lokasi." },
+                    { type: "paragraph", text: "Bagi Pak Ngadino, mempertahankan usaha selama sepuluh tahun tentu bukan tanpa tantangan. Perubahan kondisi ekonomi, persaingan dengan berbagai jenis minuman, serta jumlah pembeli yang tidak selalu sama menjadi bagian dari perjalanan usahanya." },
+                    { type: "quote", text: "“Kalau namanya jualan pasti ada naik turunnya. Kadang ramai, kadang juga sepi. Apalagi sekarang pilihan minuman semakin banyak. Tapi selama masih bisa berjualan dan masih ada yang membeli, saya tetap berusaha menjalankannya,” tuturnya." },
+                    { type: "paragraph", text: "Di tengah berkembangnya berbagai produk minuman modern, Es Jaipong tetap menjadi pilihan kuliner tradisional yang memiliki karakter tersendiri. Keberadaan pedagang seperti Pak Ngadino turut menjaga agar minuman tradisional tetap dapat dijumpai di tengah perubahan selera masyarakat." },
+                    { type: "paragraph", text: "Salah seorang pelanggan, Anjar mengaku mengenal Es Jaipong Pak Ngadino dari aktivitasnya di kawasan Kotabaru. Menurutnya, keberadaan pedagang minuman tradisional di kawasan tersebut memberikan pilihan bagi masyarakat yang ingin menikmati minuman sederhana di sela-sela kegiatan." },
+                    { type: "quote", text: "“Kalau sedang lewat kawasan sini, terkadang saya mampir untuk membeli minuman. Menurut saya, pedagang seperti Pak Ngadino perlu tetap ada karena kuliner tradisional seperti ini juga menjadi bagian dari suasana khas Yogyakarta,” ujarnya." },
+                    { type: "paragraph", text: "Bagi Pak Ngadino, keberlangsungan usaha tidak selalu diukur dari seberapa besar keuntungan yang diperoleh setiap harinya. Kemampuan untuk tetap berjualan dan memenuhi kebutuhan sehari-hari menjadi salah satu alasan untuk terus mempertahankan pekerjaannya." },
+                    { type: "paragraph", text: "Sepuluh tahun tentu bukan waktu yang singkat untuk menjalankan usaha kecil. Di tengah perubahan zaman dan munculnya berbagai pilihan kuliner baru, Pak Ngadino tetap hadir di tempat yang sama, menjajakan Es Jaipong kepada siapa pun yang melintas." },
+                    { type: "paragraph", text: "Dari gerobak sederhananya di kawasan Kotabaru, perjalanan Pak Ngadino memperlihatkan bahwa di balik usaha kecil terdapat ketekunan yang tidak selalu terlihat. Setiap hari berjualan menjadi bagian dari perjuangan panjang untuk mempertahankan penghidupan, satu gelas Es Jaipong demi satu gelas berikutnya." }
+                ]
+            },
+            {
+                id: 17,
+                title: "JELANG LIBUR NATARU, PASAR BERINGHARJO BERSIAP HADAPI LONJAKAN WISATAWAN",
+                category: "Wisata",
+                author: "Nathan",
+                date: "9 Desember 2026",
+                readTime: "4 min read",
+                likes: 10,
+                image: "/gambar/fotobringharjo",
+                caption: "Foto Dokumentasi Team InsightFeeds",
+                featured: false,
+                summary: "Pasar Beringharjo bersiap menghadapi lonjakan wisatawan.",
+                content: [
+                    { type: "paragraph", text: "YOGYAKARTA – Menjelang libur Natal dan Tahun Baru (Nataru) 2026/2027, Pasar Beringharjo menjadi salah satu kawasan wisata belanja di Yogyakarta yang berpotensi mengalami peningkatan kunjungan wisatawan. Momentum liburan akhir tahun diperkirakan membawa dampak terhadap aktivitas perdagangan, khususnya bagi pedagang batik, pakaian, dan berbagai oleh-oleh khas Yogyakarta." },
+                    { type: "paragraph", text: "Pasar yang terletak di kawasan Malioboro tersebut selama ini menjadi salah satu tujuan wisatawan untuk berbelanja sekaligus mengenal produk lokal. Beragam barang, mulai dari kain batik, pakaian tradisional, kerajinan, hingga makanan khas, menjadi daya tarik yang membuat pasar ini kerap dikunjungi wisatawan dari berbagai daerah." },
+                    { type: "paragraph", text: "Peningkatan mobilitas wisatawan pada akhir tahun turut memperkuat potensi tersebut. Dinas Pariwisata Daerah Istimewa Yogyakarta (DIY) menargetkan sekitar 2,54 juta kunjungan wisatawan selama periode libur Nataru 2026/2027. Kota Yogyakarta menjadi wilayah dengan target kunjungan terbesar, yakni sekitar 1,19 juta kunjungan." },
+                    { type: "paragraph", text: "Proyeksi tersebut menunjukkan bahwa Yogyakarta masih menjadi salah satu tujuan utama masyarakat untuk menghabiskan masa liburan. Kondisi ini berpotensi memberikan dampak positif bagi kawasan perdagangan dan destinasi wisata belanja, termasuk Pasar Beringharjo." },
+                    { type: "paragraph", text: "Pada periode libur Nataru sebelumnya, Pasar Beringharjo pernah mencatatkan jumlah pengunjung sekitar 6.000 orang per hari pada lantai dua dan tiga. Angka tersebut meningkat dibandingkan hari normal yang rata-rata mencapai sekitar 1.500 pengunjung per hari. Data tersebut memperlihatkan besarnya potensi aktivitas pasar ketika memasuki musim liburan." },
+                    { type: "paragraph", text: "Bagi para pedagang, meningkatnya kunjungan wisatawan menjadi kesempatan untuk memperoleh tambahan pendapatan. Salah seorang pedagang batik, Siti mengungkapkan bahwa periode liburan biasanya menjadi momentum yang diharapkan dapat meningkatkan aktivitas jual beli." },
+                    { type: "quote", text: "“Kalau musim liburan, biasanya banyak wisatawan yang datang untuk mencari batik atau oleh-oleh. Harapannya, semakin banyak pengunjung yang datang, semakin banyak juga pembeli yang mampir ke lapak kami. Apalagi akhir tahun biasanya menjadi kesempatan bagi wisatawan untuk membawa buah tangan dari Jogja,” ujarnya." },
+                    { type: "paragraph", text: "Menurutnya, keberadaan wisatawan menjadi salah satu faktor penting bagi keberlangsungan aktivitas perdagangan di pasar. Meskipun demikian, jumlah pengunjung yang datang tidak selalu berbanding lurus dengan jumlah transaksi. Sebagian wisatawan hanya berkeliling atau melihat-lihat barang sebelum memutuskan untuk membeli." },
+                    { type: "paragraph", text: "Selain berdampak terhadap pedagang, peningkatan kunjungan juga berpotensi memengaruhi kenyamanan pengunjung. Kepadatan di lorong-lorong pasar, antrean di sejumlah lapak, serta aktivitas transaksi yang berlangsung bersamaan dapat menjadi tantangan tersendiri ketika jumlah wisatawan meningkat." },
+                    { type: "paragraph", text: "Salah seorang wisatawan, Suretno menilai Pasar Beringharjo memiliki daya tarik tersendiri karena menawarkan berbagai pilihan produk dalam satu kawasan." },
+                    { type: "quote", text: "“Kalau ke Jogja rasanya belum lengkap kalau belum ke Beringharjo. Banyak pilihan batik dan oleh-oleh dengan harga yang beragam. Memang kalau sedang ramai harus lebih sabar saat berbelanja, tetapi suasana pasarnya justru menjadi pengalaman tersendiri,” ungkapnya." },
+                    { type: "paragraph", text: "Di sisi lain, akses menuju kawasan pasar juga menjadi perhatian menjelang libur akhir tahun. Penataan dan pembatasan akses kendaraan di kawasan Malioboro sebelumnya turut menjadi perhatian para pelaku usaha di sekitar pasar. Kemudahan akses bagi wisatawan dinilai penting agar aktivitas perdagangan tetap berjalan dengan baik." },
+                    { type: "paragraph", text: "Dengan meningkatnya mobilitas masyarakat selama libur Nataru, Pasar Beringharjo diharapkan dapat menjadi salah satu pusat aktivitas ekonomi yang turut merasakan dampak positif sektor pariwisata. Namun, peningkatan kunjungan perlu diimbangi dengan pengelolaan kawasan yang baik agar pedagang maupun wisatawan tetap dapat beraktivitas dengan nyaman." },
+                    { type: "paragraph", text: "Bagi Pasar Beringharjo, momentum liburan akhir tahun bukan sekadar tentang ramainya pengunjung, tetapi juga menjadi kesempatan untuk mempertahankan perannya sebagai pusat perdagangan sekaligus bagian dari pengalaman wisata budaya di Yogyakarta." }
+                ]
+            },
+            {
+                id: 18,
+                title: "MAHASISWA UPN DAN AMIKOM JOGJA JADI TERSANGKA KERICUHAN 10 NOVEMBER",
+                category: "Berita",
+                author: "Razqa",
+                date: "9 Desember 2026",
+                readTime: "2 min read",
+                likes: 10,
+                image: "/gambar/demoupn",
+                caption: "Foto Dokumentasi @CNNIndonesia",
+                featured: false,
+                summary: "Mahasiswa UPN dan Amikom Jogja jadi tersangka kericuhan 10 November.",
+                content: [
+                    { type: "paragraph", text: "Dua mahasiswa dari UPN “Veteran” Yogyakarta dan Universitas Amikom Yogyakarta ditetapkan sebagai tersangka dalam kasus kericuhan setelah aksi demonstrasi pada 10 November 2026." },
+                    { type: "paragraph", text: "Keduanya termasuk dalam tujuh mahasiswa yang telah ditahan di Polda DIY. Mahasiswa UPN diketahui berasal dari Program Studi Hubungan Internasional angkatan 2025, sedangkan mahasiswa Amikom berasal dari Program Studi Geografi." },
+                    { type: "paragraph", text: "Pihak UPN telah memberikan pendampingan hukum dan mengajukan penangguhan penahanan agar mahasiswanya tetap dapat mengikuti ujian akhir semester. Sementara itu, Amikom memastikan mahasiswanya mendapat pendampingan melalui LBH Yogyakarta." },
+                    { type: "paragraph", text: "Polda DIY sebelumnya menetapkan total 10 tersangka dalam kasus tersebut. Dari jumlah itu, delapan orang merupakan mahasiswa dan dua lainnya merupakan juru parkir. Meski demikian, proses hukum masih berjalan dan seluruh tersangka tetap memiliki hak atas asas praduga tak bersalah." }
+                ]
+            },
+            {
+                id: 19,
+                title: "KEDAI DE SANTOS, ALTERNATIF TEMPAT BERSANTAI DI KAWASAN WISATA KALIURANG",
+                category: "Wisata",
+                author: "Faiz Dwi Yahya",
+                date: "9 Desember 2026",
+                readTime: "4 min read",
+                likes: 10,
+                image: "/gambar/fotokedai",
+                caption: "Foto Dokumentasi Team Insight Feeds",
+                featured: false,
+                summary: "Wisata Kedai De Santos.",
+                content: [
+                    { type: "paragraph", text: "SLEMAN, 6 Desember 2026 – Kawasan Kaliurang, Sleman, dikenal sebagai salah satu tujuan wisata yang menawarkan suasana alam sejuk di lereng Gunung Merapi. Selain mengunjungi berbagai destinasi wisata, wisatawan juga dapat menemukan sejumlah tempat untuk beristirahat dan menikmati kuliner. Salah satunya adalah Kedai De Santos." },
+                    { type: "paragraph", text: "Berada di kawasan Kaliurang, Kedai De Santos menjadi salah satu pilihan tempat singgah bagi pengunjung yang ingin menikmati suasana sekitar sambil melepas lelah setelah beraktivitas. Lingkungan yang sejuk dan suasana khas lereng Merapi menjadi bagian dari pengalaman yang ditawarkan kedai ini." },
+                    { type: "paragraph", text: "Dari segi fasilitas, Kedai De Santos menyediakan beberapa pilihan area bagi pengunjung, mulai dari ruang indoor hingga outdoor. Terdapat pula area gazebo yang dapat dimanfaatkan untuk berkumpul bersama teman maupun keluarga. Beragam pilihan tempat tersebut memberikan keleluasaan bagi pengunjung untuk menikmati waktu bersantai sesuai kenyamanan masing-masing." },
+                    { type: "paragraph", text: "Salah satu pengunjung, Adit, menilai keberadaan tempat bersantai seperti Kedai De Santos dapat menjadi pelengkap saat menghabiskan waktu di kawasan Kaliurang. Kehadiran tempat seperti ini memberikan alternatif bagi wisatawan untuk beristirahat di sela-sela kegiatan berwisata." },
+                    { type: "paragraph", text: "Tidak hanya menawarkan suasana tempat, Kedai De Santos juga menyediakan berbagai pilihan minuman dan sajian untuk dinikmati pengunjung. Hal tersebut menjadi salah satu pilihan bagi wisatawan yang ingin mengisi waktu istirahat sebelum kembali melanjutkan perjalanan." },
+                    { type: "paragraph", text: "Keberadaan Kedai De Santos turut menambah pilihan tempat persinggahan di kawasan Kaliurang. Bagi wisatawan yang tengah menjelajahi kawasan tersebut, kedai ini dapat menjadi alternatif untuk menikmati suasana sejuk lereng Merapi sekaligus menghabiskan waktu bersama orang-orang terdekat." }
+                ]
+            },
+            {
+                id: 20,
+                title: "FADLI ZON MINTA MAAF USAI DISORAKI PESERTA SANGIRAN RUN 2026",
+                category: "Berita",
+                author: "Rifqy",
+                date: "9 Desember 2026",
+                readTime: "4 min read",
+                likes: 10,
+                image: "/gambar/fotofadli",
+                caption: "Foto Dokumentasi @serbacore",
+                featured: false,
+                summary: "Fadli Zon minta maaf usai keterlambatan acara Sangiran Run 2026.",
+                content: [
+                    { type: "paragraph", text: "SRAGEN – Menteri Kebudayaan Fadli Zon menyampaikan permintaan maaf setelah kedatangannya dalam acara Sangiran Run 2026 di Kalijambe, Kabupaten Sragen, Jawa Tengah, Sabtu (5/12/2026), mendapat sorakan dari sejumlah peserta." },
+                    { type: "paragraph", text: "Kejadian tersebut menjadi perhatian setelah video kedatangan Fadli Zon beredar di media sosial. Sejumlah peserta yang telah berada di lokasi sejak pagi terlihat menyampaikan protes melalui sorakan ketika rombongan Menteri Kebudayaan tiba." },
+                    { type: "paragraph", text: "Berdasarkan informasi yang beredar, peserta sudah bersiap sejak sekitar pukul 05.00 WIB. Sementara itu, Fadli Zon tiba di lokasi sekitar pukul 06.30 WIB. Kedatangan tersebut bertepatan dengan waktu dimulainya pemberangkatan peserta atau flag off." },
+                    { type: "paragraph", text: "Menanggapi kejadian itu, Fadli Zon menyampaikan permintaan maaf melalui akun X pribadinya, @fadlizon. Ia menjelaskan bahwa keterlambatan terjadi karena adanya kesalahan informasi dan koordinasi dengan pihak protokoler." },
+                    { type: "quote", text: "“Saya minta maaf, ada salah info dan koordinasi. Protokoler bilang 6.30. Makanya saya tiba pas 6.30 am,” tulis Fadli Zon dalam unggahannya." },
+                    { type: "paragraph", text: "Ia juga menjelaskan bahwa Sangiran Run merupakan kegiatan santai yang diselenggarakan untuk memperingati 30 tahun penetapan Sangiran sebagai Situs Warisan Dunia UNESCO." },
+                    { type: "subheading", text: "Panitia Jelaskan Adanya Kendala Teknis" },
+                    { type: "paragraph", text: "Di sisi lain, Program Director Sangiran Run 2026, Annisa Rachmawati, turut menyampaikan permohonan maaf kepada peserta atas keterlambatan jadwal pemberangkatan lomba." },
+                    { type: "paragraph", text: "Dalam keterangannya, Annisa menyebut adanya kendala teknis terkait proses sterilisasi jalur lari yang menyebabkan jadwal flag off harus mengalami penundaan." },
+                    { type: "paragraph", text: "Penjelasan tersebut menjadi bagian lain dari peristiwa keterlambatan Sangiran Run 2026. Sementara Fadli Zon menyebut adanya kesalahan informasi dari pihak protokoler, panitia menjelaskan bahwa penundaan jadwal juga berkaitan dengan kendala teknis di lapangan." },
+                    { type: "subheading", text: "Sangiran Run Peringati 30 Tahun Warisan Dunia" },
+                    { type: "paragraph", text: "Sangiran Run 2026 diselenggarakan pada 5–6 Desember 2026 sebagai bagian dari peringatan 30 tahun penetapan Situs Manusia Purba Sangiran sebagai Warisan Dunia UNESCO." },
+                    { type: "paragraph", text: "Kegiatan ini menghadirkan dua kategori lomba, yakni 5 kilometer dan 10 kilometer. Selain menjadi kegiatan olahraga, acara tersebut juga ditujukan untuk memperkenalkan kekayaan prasejarah Sangiran kepada masyarakat luas." },
+                    { type: "paragraph", text: "Fadli Zon menyebut kegiatan tersebut direncanakan menjadi agenda tahunan. Melalui penyelenggaraan ini, pemerintah berharap pengetahuan mengenai prasejarah Sangiran semakin dikenal sekaligus mendorong aktivitas ekonomi masyarakat setempat." }
+                ]
+            },
+            {
+                id: 21,
+                title: "DERBY DIY! PSIM JOGJA VS PSS SLEMAN, SIAPA LEBIH UNGGUL?",
+                category: "Olahraga",
+                author: "Razqa",
+                date: "9 Desember 2026",
+                readTime: "4 min read",
+                likes: 10,
+                image: "/gambar/fotobola",
+                caption: "Foto Dokumentasi @PSIM",
+                featured: false,
+                summary: "Laga PSIM Jogja vs PSS Sleman.",
+                content: [
+                    { type: "paragraph", text: "BANTUL – Pertandingan bertajuk Derby Daerah Istimewa Yogyakarta (DIY) antara PSIM Jogja dan PSS Sleman akan tersaji dalam lanjutan pekan ke-13 BRI Super League 2026/2027. Kedua tim dijadwalkan bertemu di Stadion Sultan Agung, Bantul, Rabu (9/12/2026), pukul 15.30 WIB, dengan membawa misi yang sama, yakni meraih tiga poin untuk memperbaiki posisi di klasemen." },
+                    { type: "paragraph", text: "Pertandingan ini memiliki arti penting bagi kedua kesebelasan. Pasalnya, PSIM dan PSS saat ini masih berada di papan bawah klasemen sementara. PSIM menempati peringkat ke-16 dengan koleksi sembilan poin dari 12 pertandingan, sedangkan PSS Sleman berada satu tingkat di bawahnya, yakni posisi ke-17 dengan delapan poin." },
+                    { type: "paragraph", text: "Kondisi tersebut membuat kemenangan menjadi target penting bagi kedua tim. Tambahan tiga poin berpeluang memperbaiki posisi mereka sekaligus menjadi momentum untuk menjauh dari zona degradasi." },
+                    { type: "paragraph", text: "Jika melihat performa lima pertandingan terakhir, PSIM memiliki catatan yang sedikit lebih baik dibandingkan PSS. Laskar Mataram berhasil mengamankan dua kemenangan, satu hasil imbang, dan dua kekalahan. Sementara itu, Super Elang Jawa mencatatkan satu kemenangan, satu hasil imbang, dan tiga kekalahan." },
+                    { type: "paragraph", text: "Meski demikian, PSIM juga datang dengan modal yang belum sepenuhnya meyakinkan. Pada pertandingan terakhir, mereka harus mengakui keunggulan Java United FC dengan skor 0-1. Hasil tersebut menjadi pekerjaan rumah bagi skuad asuhan Risto Vidakovic, terutama dalam meningkatkan efektivitas serangan dan penyelesaian akhir." },
+                    { type: "paragraph", text: "Di sisi lain, PSS Sleman memiliki modal positif setelah berhasil mengalahkan Persita Tangerang dengan skor 3-2 pada pertandingan sebelumnya. Kemenangan tersebut diharapkan dapat meningkatkan kepercayaan diri para pemain menjelang laga derby." },
+                    { type: "paragraph", text: "Namun, PSS menghadapi tantangan tersendiri dalam pertandingan kali ini. Klub berjuluk Super Elang Jawa tersebut baru saja melakukan pergantian pelatih karteker dari Demerson Bruno Costa kepada Ansyari Lubis. Pergantian tersebut menjadi tantangan bagi tim untuk menjaga konsistensi permainan di tengah waktu persiapan yang relatif singkat." },
+                    { type: "paragraph", text: "Ansyari Lubis menegaskan bahwa timnya memiliki tekad yang sama untuk mengamankan kemenangan. Ia mengakui waktu persiapan yang terbatas, tetapi menilai para pemain telah memiliki kesiapan untuk menghadapi pertandingan penting tersebut." },
+                    { type: "quote", text: "“Kami sudah menantikan pertandingan melawan PSIM. Walaupun ada kendala dengan waktu persiapan yang singkat, tetapi semua pemain sudah mempersiapkan diri dan kami punya satu kemauan yang sama untuk bisa memenangkan pertandingan,” ujar Ansyari dalam konferensi pers jelang pertandingan." },
+                    { type: "paragraph", text: "Sementara itu, pelatih PSIM Jogja, Risto Vidakovic, menilai pertandingan derby memiliki karakteristik berbeda dibandingkan laga biasa. Menurutnya, motivasi dan kemampuan pemain dalam mengendalikan emosi akan menjadi faktor penting selama pertandingan berlangsung." },
+                    { type: "paragraph", text: "Ia menyebut pertandingan melawan PSS sebagai laga spesial karena memiliki atmosfer dan motivasi tersendiri bagi kedua kesebelasan. Terlebih, Risto juga memiliki pengalaman sebelumnya bersama PSS Sleman, yang pernah dilatihnya pada kompetisi Liga 1 2023/2024." },
+                    { type: "paragraph", text: "Dari catatan delapan pertemuan terakhir kedua tim, PSS Sleman unggul dalam produktivitas gol dengan mengoleksi sembilan gol, sedangkan PSIM mencatatkan tujuh gol. Pertemuan terakhir keduanya terjadi pada Liga 2 2018. Saat itu, PSIM berhasil menang 1-0 pada pertemuan pertama, sebelum PSS membalas dengan kemenangan telak 4-0 pada pertemuan kedua." },
+                    { type: "paragraph", text: "Selain persaingan di lapangan, pertandingan kali ini juga memiliki perhatian khusus dari sisi penyelenggaraan. Laga Derby DIY di Stadion Sultan Agung dijadwalkan berlangsung tanpa penonton. Dengan demikian, kedua kesebelasan harus menjalani pertandingan tanpa dukungan langsung suporter di dalam stadion." },
+                    { type: "paragraph", text: "Terlepas dari rivalitas kedua klub, Derby DIY kali ini menjadi kesempatan bagi PSIM maupun PSS untuk membuktikan kemampuan mereka sekaligus mengamankan poin penting. Dengan posisi klasemen yang berdekatan dan kebutuhan kemenangan yang sama, pertandingan diperkirakan berlangsung ketat sejak menit awal." },
+                    { type: "paragraph", text: "Hasil akhir pertandingan nantinya tidak hanya menentukan siapa yang berhak membawa pulang kemenangan dalam persaingan gengsi sepak bola DIY, tetapi juga berpengaruh terhadap upaya kedua tim untuk memperbaiki posisi di klasemen BRI Super League 2026/2027." }
+                ]
+            },
+            {
+                id: 22,
+                title: "AS UNGKAP DUGAAN PENYELUDUPAN CHIP NVIDIA KE CHINA",
+                category: "Berita",
+                author: "Razqa",
+                date: "9 Desember 2026",
+                readTime: "4 min read",
+                likes: 10,
+                image: "/gambar/fotonvidia",
+                caption: "Foto Dokumentasi @CNNIndonesia",
+                featured: false,
+                summary: "AS mengungkap dugaan penyeludupan chip Nvidia ke China.",
+                content: [
+                    { type: "paragraph", text: "WASHINGTON – Pemerintah Amerika Serikat mengungkap dugaan pengalihan teknologi kecerdasan buatan (AI) buatan Nvidia ke China melalui perusahaan Megaspeed International Pte. Ltd. yang berbasis di Singapura. Dalam kasus tersebut, sejumlah pengusaha diduga bekerja sama untuk mengirimkan server berisi chip Nvidia senilai sekitar 2,5 miliar dolar AS atau setara Rp46 triliun tanpa izin ekspor yang diwajibkan pemerintah AS." },
+                    { type: "paragraph", text: "Departemen Kehakiman Amerika Serikat (Department of Justice/DOJ) mengungkap perkembangan kasus tersebut melalui dakwaan terbaru yang dibuka pada Selasa (8/12/2026). Dokumen tersebut menyebut Shuwei “Sam” Shao, seorang eksekutif perusahaan elektronik asal China, diduga bekerja sama dengan sejumlah pihak untuk memperoleh server berperforma tinggi yang dilengkapi unit pemrosesan grafis (GPU) Nvidia." },
+                    { type: "paragraph", text: "Dalam dakwaan tersebut, Shao disebut bekerja atas nama Megaspeed untuk membiayai pengadaan server sekaligus mengatur pengirimannya ke China. Ia diduga berkolaborasi dengan Yih-Shyan “Wally” Liaw dan Ruei-Tsang “Steven” Chang, yang memiliki keterkaitan dengan perusahaan pembuat server asal Amerika Serikat, Super Micro Computer." },
+                    { type: "paragraph", text: "Modus yang digunakan diduga melibatkan sejumlah perusahaan perantara untuk menyamarkan identitas pembeli sebenarnya. Para pelaku disebut mengajukan pesanan melalui perusahaan lain agar transaksi terlihat sebagai aktivitas perdagangan yang sah di kawasan Asia Tenggara, padahal server tersebut diduga ditujukan kepada pelanggan di China." },
+                    { type: "paragraph", text: "Selain menyamarkan tujuan pengiriman, penyelidik juga menemukan dugaan penggunaan perangkat tiruan atau dummy server. Perangkat tersebut merupakan replika fisik server yang tidak berfungsi dan digunakan untuk mengelabui proses pemeriksaan serta audit persediaan. Sementara itu, server asli yang berisi chip Nvidia diduga telah lebih dahulu dikirimkan ke China." },
+                    { type: "paragraph", text: "Kasus ini merupakan pengembangan dari penyelidikan yang sebelumnya diumumkan pada Maret 2026. Dalam dakwaan awal, para pihak yang terlibat diduga berupaya mengalihkan server berisi teknologi Nvidia senilai sekitar 2,5 miliar dolar AS ke China tanpa lisensi ekspor yang diperlukan." },
+                    { type: "paragraph", text: "Salah satu pihak yang telah mengakui keterlibatannya adalah Ting-Wei “Willy” Sun, seorang perantara pihak ketiga yang sebelumnya turut didakwa dalam kasus tersebut. Sun telah mengaku bersalah di pengadilan federal pada Oktober 2026. Sementara itu, Liaw menyatakan tidak bersalah, sedangkan Chang dilaporkan masih belum berada dalam penahanan otoritas Amerika Serikat." },
+                    { type: "paragraph", text: "Penyelidikan juga menyoroti hubungan Megaspeed dengan distribusi teknologi AI Nvidia. Perusahaan asal Singapura tersebut sebelumnya diketahui bergerak dalam layanan komputasi awan dan memiliki hubungan bisnis dengan Nvidia sebagai mitra penyedia layanan AI. Namun, pemerintah AS mulai menyelidiki aktivitas perusahaan tersebut sejak 2024 setelah menemukan indikasi mencurigakan terkait potensi pengalihan teknologi semikonduktor." },
+                    { type: "paragraph", text: "Pada Juni 2025, Nvidia memasukkan Megaspeed ke dalam daftar internal perusahaan yang tidak lagi dapat menerima penjualan langsung. Departemen Perdagangan AS juga melakukan pemeriksaan penggunaan akhir atau end-use check terhadap perusahaan tersebut bersama aparat penegak hukum Singapura." },
+                    { type: "paragraph", text: "Menanggapi perkembangan kasus ini, Nvidia menyatakan akan bekerja sama dengan pemerintah dan aparat penegak hukum Amerika Serikat. Perusahaan tersebut juga menjadi bagian dari perhatian penyelidikan karena produk buatannya diduga menjadi objek pengalihan ilegal. Meski demikian, Nvidia tidak disebut sebagai pihak yang menjadi sasaran dakwaan dalam perkara tersebut." },
+                    { type: "paragraph", text: "Sementara itu, Super Micro Computer menyatakan bahwa Megaspeed tidak pernah lolos dari proses pemeriksaan kepatuhan perusahaan dan tidak pernah tercatat sebagai pengguna akhir peralatan mereka. Perusahaan tersebut juga menyatakan akan bekerja sama dengan pihak berwenang dalam proses penyelidikan." },
+                    { type: "paragraph", text: "Kasus ini menjadi perhatian serius pemerintah Amerika Serikat karena berkaitan dengan kebijakan pembatasan ekspor teknologi semikonduktor canggih ke China. Chip AI Nvidia dinilai memiliki peran strategis dalam pengembangan kecerdasan buatan, termasuk untuk kebutuhan komputasi berskala besar dan teknologi yang berpotensi digunakan dalam sektor pertahanan." },
+                    { type: "paragraph", text: "Melalui kebijakan pengendalian ekspor, Amerika Serikat berupaya membatasi akses China terhadap teknologi komputasi canggih yang dinilai memiliki kepentingan strategis bagi keamanan nasional. Dugaan pengalihan melalui perusahaan perantara seperti Megaspeed menunjukkan tantangan dalam mengawasi rantai pasok teknologi yang melibatkan banyak negara." },
+                    { type: "paragraph", text: "Pengungkapan kasus ini sekaligus memperlihatkan semakin ketatnya pengawasan Washington terhadap distribusi chip AI ke luar negeri. Pemerintah AS kini menghadapi tantangan untuk memastikan teknologi strategis yang diproduksi perusahaannya tidak dialihkan kepada pihak atau negara yang berada di bawah pembatasan ekspor." }
                 ]
             },
         ];
@@ -522,7 +932,7 @@
         // RENDER HERO / FEATURED ARTICLE
         function renderHero() {
             const heroContainer = document.getElementById('hero-container');
-            const featured = articles.find(a => a.featured) || articles[0];
+            const featured = [...articles].reverse().find(a => a.featured) || articles[0];
 
             heroContainer.innerHTML = `
                 <div class="lg:col-span-7 relative overflow-hidden rounded-xl aspect-video cursor-pointer group" onclick="openArticleModal(${featured.id})">
@@ -626,6 +1036,14 @@
                     btn.classList.add('text-red-600', 'font-bold');
                 } else {
                     btn.classList.remove('text-red-600', 'font-bold');
+                }
+            });
+
+            document.querySelectorAll('.topic-chip').forEach(chip => {
+                if (chip.dataset.cat === cat) {
+                    chip.classList.add('active', 'text-white');
+                } else {
+                    chip.classList.remove('active', 'text-white');
                 }
             });
 
